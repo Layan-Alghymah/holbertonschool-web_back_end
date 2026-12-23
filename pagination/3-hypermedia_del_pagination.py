@@ -51,9 +51,6 @@ class Server:
                 data.append(dataset[current])
             current += 1
 
-        while current < total and current not in dataset:
-            current += 1
-
         return {
             "index": index,
             "data": data,
