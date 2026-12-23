@@ -38,7 +38,7 @@ class Server:
                         page_size: int = 10) -> Dict:
         """Return a page while skipping deleted records."""
         dataset = self.indexed_dataset()
-        total = len(self.dataset())
+        total = max(dataset, default=-1) + 1
 
         assert type(index) is int and 0 <= index < total
         assert type(page_size) is int and page_size > 0
