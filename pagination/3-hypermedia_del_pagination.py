@@ -40,7 +40,7 @@ class Server:
         dataset = self.indexed_dataset()
         total = max(dataset, default=-1) + 1
 
-        assert type(index) is int and 0 <= index < total
+        assert type(index) is int and 0 <= index < len(dataset)
         assert type(page_size) is int and page_size > 0
 
         data = []
