@@ -40,9 +40,6 @@ class Server:
         dataset = self.indexed_dataset()
         total = len(self.dataset())
 
-        if index is None:
-            index = 0
-
         assert type(index) is int and 0 <= index < total
         assert type(page_size) is int and page_size > 0
 
