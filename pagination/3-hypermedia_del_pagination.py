@@ -26,18 +26,17 @@ class Server:
         return self.__dataset
 
     def indexed_dataset(self) -> Dict[int, List]:
-        """Return the dataset with stable indexes starting at zero."""
+        """Return the dataset with stable indexes."""
         if self.__indexed_dataset is None:
             dataset = self.dataset()
             self.__indexed_dataset = {
                 i: dataset[i] for i in range(len(dataset))
             }
-
         return self.__indexed_dataset
 
     def get_hyper_index(self, index: int = None,
                         page_size: int = 10) -> Dict:
-        """Return a page while skipping deleted dataset records."""
+        """Return a page while skipping deleted records."""
         dataset = self.indexed_dataset()
         total = len(self.dataset())
 
