@@ -61,5 +61,5 @@ class Server:
             "index": index,
             "data": data,
             "page_size": len(data),
-            "next_index": current
+            "next_index": current if current < total else None
         }
